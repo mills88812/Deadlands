@@ -2,6 +2,7 @@
 using Deadlands.Features.Opal;
 using Fisobs.Core;
 using Deadlands.Hooks;
+using Deadlands.Hydration;
 using System.Security.Permissions;
 using System;
 using System.Collections.Generic;
@@ -38,6 +39,21 @@ internal class Plugin : BaseUnityPlugin
         Debug.LogWarning($"{MOD_NAME} is loading....");
         //custom Items and creatures
         Content.Register(new OpalCritob());
+
+        // Hydration system (merged in from the standalone HydrationSys mod).
+        // It registered its Pom objects, EffExt "Heat" effect, sandstorm danger types and
+        // hooks in its own OnEnable, so it is initialised at the same point here.
+        // Wrapped so a failure in it can't stop the rest of Deadlands from loading.
+        try
+        {
+            HydrationHooks.Apply();
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("DeadLands: hydration system failed to initialise");
+            Debug.LogException(ex);
+        }
+
         try
         {
             On.RainWorld.OnModsInit += RainWorld_OnModsInit;
@@ -144,6 +160,7 @@ internal class Plugin : BaseUnityPlugin
             if (newlyDisabledMods[i].id == "DeadLands")
             {
                 DeadlandsEnums.Unregister();
+                Utils.UnregisterEnums(typeof(SandstormEnums)); // hydration system danger types
                 if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.Buzzard))
                     MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.Buzzard);
                 if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.Iguana))
