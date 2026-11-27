@@ -1,8 +1,0 @@
-is_global = true
-build_property.RootNamespace = Deadlands
-build_property.ProjectDir = C:\commission-manager\files\Deadlands-hydration\src\
-build_property.EnableComHosting = 
-build_property.EnableGeneratedComInterfaceComImportInterop = 
-build_property.CsWinRTUseWindowsUIXamlProjections = false
-build_property.EffectiveAnalysisLevelStyle = 
-build_property.EnableCodeStyleSeverity = 
