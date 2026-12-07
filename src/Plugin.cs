@@ -1,12 +1,4 @@
-﻿using BepInEx;
-using Deadlands.Features.Opal;
-using Fisobs.Core;
-using Deadlands.Hooks;
-using Deadlands.Hydration;
-using System.Security.Permissions;
-using System;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using Deadlands.Hooks;
 using BepInEx.Logging;
 using System.Security;
 
@@ -35,24 +27,13 @@ internal class Plugin : BaseUnityPlugin
     private void OnEnable()
     {
         Logger = base.Logger;
-        On.Room.Loaded += Room_Loaded;
         Debug.LogWarning($"{MOD_NAME} is loading....");
         //custom Items and creatures
-        Content.Register(new OpalCritob());
 
         // Hydration system (merged in from the standalone HydrationSys mod).
         // It registered its Pom objects, EffExt "Heat" effect, sandstorm danger types and
         // hooks in its own OnEnable, so it is initialised at the same point here.
         // Wrapped so a failure in it can't stop the rest of Deadlands from loading.
-        try
-        {
-            HydrationHooks.Apply();
-        }
-        catch (Exception ex)
-        {
-            Debug.LogError("DeadLands: hydration system failed to initialise");
-            Debug.LogException(ex);
-        }
 
         try
         {
@@ -76,36 +57,16 @@ internal class Plugin : BaseUnityPlugin
             if (_initialized) return;
             _initialized = true;
             //loadResources(self);
-            DeadlandsEnums.Init();
             DeadlandsEnums.RegisterEnums();
 
             LoadShaders();
 
-            // Core
-            MenuHooks.Apply();
-
-            // World
-            DataPearlHooks.Apply();
-            SLOracleHooks.Apply();
-            WorldHooks.Apply();
-
-            //Nomad
-            NomadGliding.Apply();
-            NomadGraphics.Apply();
 
             // Remix Menu
             MachineConnector.SetRegisteredOI("DeadLands", _options = new DeadlandsOptions());
 
             //creatures and items
             CreatureHooks.Apply();
-
-            
-            Futile.atlasManager.LoadImage("assets/OpalPlant");
-            if (!Futile.atlasManager.DoesContainAtlas("iguanahead"))
-            {
-                Futile.atlasManager.LoadAtlas("atlas/iguanahead");
-
-            }
             if (!Futile.atlasManager.DoesContainAtlas("icon"))
             {
                 Futile.atlasManager.LoadAtlas("atlas/icon");
@@ -129,24 +90,7 @@ internal class Plugin : BaseUnityPlugin
             Debug.LogError(ex);
         }
     }
-    private void Room_Loaded(On.Room.orig_Loaded orig, Room self)
-    {
-        orig(self);
-
-        for (int i = 0; i < self.roomSettings.placedObjects.Count; i++)
-        {
-            Debug.Log($"AbstractRoom entity count before: {self.abstractRoom.entities.Count}");
-            if (self.roomSettings.placedObjects[i].type == OpalCritob.Opal)
-            {
-
-                PlacedObject currentObject = self.roomSettings.placedObjects[i];
-                Debug.Log($"Adding Opal to room: {self.abstractRoom.name} at {currentObject.pos}");
-                AbstractPhysicalObject Opalabstr = new OpalAbstract(self.world, self.GetWorldCoordinate(currentObject.pos), self.game.GetNewID());
-                self.abstractRoom.AddEntity(Opalabstr);
-            }
-        }
-
-    }
+    
 
 
 
@@ -160,17 +104,8 @@ internal class Plugin : BaseUnityPlugin
             if (newlyDisabledMods[i].id == "DeadLands")
             {
                 DeadlandsEnums.Unregister();
-                Utils.UnregisterEnums(typeof(SandstormEnums)); // hydration system danger types
                 if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.Buzzard))
                     MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.Buzzard);
-                if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.Iguana))
-                    MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.Iguana);
-                if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.BrownLizard))
-                    MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.BrownLizard);
-                if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.GlowLizard))
-                    MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.GlowLizard);
-                if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.SaltWorm))
-                    MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.SaltWorm);
                 DLCreature.UnregisterValues();
                 UnlockID.UnregisterValues();
                 return;
