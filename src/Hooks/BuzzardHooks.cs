@@ -1,16 +1,5 @@
-﻿using Deadlands;
-using Deadlands.Creatures.Buzzard;
-using IL;
-using Mono.Cecil.Cil;
-using MonoMod.Cil;
-using RWCustom;
-using System;
+﻿using Deadlands.Creatures.Buzzard;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Runtime.CompilerServices;
-using UnityEngine;
-using UnityEngine.UI;
-using static Watcher.FireSpriteGraphics;
 using Color = UnityEngine.Color;
 using Random = UnityEngine.Random;
 

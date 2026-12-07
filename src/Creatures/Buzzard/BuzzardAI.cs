@@ -1,12 +1,8 @@
 ﻿using Deadlands.Hooks;
-using System;
 using Expedition;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Watcher;
 using Random = UnityEngine.Random;
-using System.Threading.Tasks;
 
 namespace Deadlands.Creatures.Buzzard
 {

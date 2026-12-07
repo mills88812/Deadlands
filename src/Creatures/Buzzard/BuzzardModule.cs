@@ -1,10 +1,4 @@
-﻿using RWCustom;
-using System;
-using System.Numerics;
-using System.Reflection;
-using UnityEngine;
-using static Watcher.FireSpriteGraphics;
-using Vector2 = UnityEngine.Vector2;
+﻿using Vector2 = UnityEngine.Vector2;
 using Random = UnityEngine.Random;
 
 namespace Deadlands.Creatures.Buzzard
