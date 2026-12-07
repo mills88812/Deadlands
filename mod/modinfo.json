@@ -4,7 +4,7 @@
 	"version": "0.2.49.9.5",
 	"authors": "DEADLANDS TEAM",
 	"description": "A community project based off Daszombes' region concept \"The Deadlands\". It is a work in progress.",
-	"requirements": [ "regionkit", "pom", "slime-cubed.slugbase", "fisobs", "moreslugcats" ],
-	"requirements_names": [ "RegionKit", "Pom", "SlugBase", "Fisobs", "More Slugcats Expansion" ],
+	"requirements": [ "regionkit", "slime-cubed.slugbase", "fisobs", "moreslugcats" ],
+	"requirements_names": [ "RegionKit", "SlugBase", "Fisobs", "More Slugcats Expansion" ],
 	"tags": [ "Slugcats", "Cosmetics", "Regions", "Items", "Arenas"]
 }
