@@ -1,5 +1,6 @@
 ﻿///Globals my beloved
 global using BepInEx;
+global using Menu;
 global using Menu.Remix.MixedUI;
 global using Mono.Cecil.Cil;
 global using MonoMod.Cil;
