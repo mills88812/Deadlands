@@ -13,6 +13,12 @@ public static class DeadlandsEnums
         RuntimeHelpers.RunClassConstructor(typeof(RoomEffect).TypeHandle);
     }
 
+    public static void RegisterEnums()
+    {
+        DLCreature.RegisterValues();
+        MaskType.RegisterValues();
+    }
+
     public static void Unregister()
     {
         Utils.UnregisterEnums(typeof(DangerType));
@@ -20,6 +26,13 @@ public static class DeadlandsEnums
         Utils.UnregisterEnums(typeof(DataPearlType));
         Utils.UnregisterEnums(typeof(ConversationID));
         Utils.UnregisterEnums(typeof(RoomEffect));
+        DLCreature.UnregisterValues();
+        MaskType.UnregisterValues();
+    }
+    
+    public static void UnregisterEnums()
+    {
+
     }
 
     public static class DangerType
@@ -49,5 +62,54 @@ public static class DeadlandsEnums
     public static class RoomEffect
     {
         public static RoomSettings.RoomEffect.Type SunShade;
+    }
+}
+public class DLCreature
+{
+    public static CreatureTemplate.Type Buzzard;
+    public static void RegisterValues()
+    {
+        Buzzard = new CreatureTemplate.Type("Buzzard", true);
+    }
+    public static void UnregisterValues()
+    {
+        if (Buzzard != null)
+        {
+            Buzzard.Unregister();
+        }
+    }
+}
+
+public class UnlockID
+{
+    public static MultiplayerUnlocks.SandboxUnlockID Buzzard;
+    public static void RegisterValues()
+    {
+        Buzzard = new MultiplayerUnlocks.SandboxUnlockID("Buzzard", true);
+    }
+    public static void UnregisterValues()
+    {
+        if (Buzzard != null)
+        {
+            Buzzard.Unregister();
+        }
+        
+    }
+}
+
+public class MaskType
+{
+    public static VultureMask.MaskType BUZZARD;
+
+    public static void RegisterValues()
+    {
+        BUZZARD = new VultureMask.MaskType("BUZZARD", true);
+    }
+    public static void UnregisterValues()
+    {
+        if (BUZZARD != null)
+        {
+            BUZZARD.Unregister();
+        }
     }
 }
