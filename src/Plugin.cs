@@ -1,4 +1,3 @@
-﻿namespace Deadlands;
 ﻿using Deadlands.Hooks;
 using BepInEx.Logging;
 using System.Security;
