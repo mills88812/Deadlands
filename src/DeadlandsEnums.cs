@@ -12,6 +12,10 @@ public static class DeadlandsEnums
         RuntimeHelpers.RunClassConstructor(typeof(ConversationID).TypeHandle);
         RuntimeHelpers.RunClassConstructor(typeof(RoomEffect).TypeHandle);
     }
+    public static void RegisterEnums()
+    {
+        DLCreature.RegisterValues();
+    }
 
     public static void Unregister()
     {
@@ -49,5 +53,37 @@ public static class DeadlandsEnums
     public static class RoomEffect
     {
         public static RoomSettings.RoomEffect.Type SunShade;
+    }
+}
+public class DLCreature
+{
+    public static CreatureTemplate.Type SaltWorm;
+    public static void RegisterValues()
+    {
+        SaltWorm = new CreatureTemplate.Type("SaltWorm", true);
+    }
+    public static void UnregisterValues()
+    {
+        if (SaltWorm != null)
+        {
+            SaltWorm.Unregister();
+        }
+    }
+}
+
+public class UnlockID
+{
+    public static MultiplayerUnlocks.SandboxUnlockID SaltWorm;
+    public static void RegisterValues()
+    {
+        SaltWorm = new MultiplayerUnlocks.SandboxUnlockID("SaltWorm", true);
+    }
+    public static void UnregisterValues()
+    {
+        
+        if (SaltWorm != null)
+        {
+            SaltWorm.Unregister();
+        }
     }
 }
