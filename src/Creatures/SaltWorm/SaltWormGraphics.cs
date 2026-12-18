@@ -799,12 +799,7 @@ internal class SaltWormGraphics : GraphicsModule, IMuddableGraphics
 
     public override void ApplyPalette(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, RoomPalette palette)
     {
-        if (centipede.Glower != null)
-        {
-            centipede.Glower.color = Color.Lerp(new Color(palette.waterColor1.r, palette.waterColor1.g, palette.waterColor1.b, 1f), new Color(0.7f, 0.7f, 1f, 1f), 0.25f);
-        }
-
-        blackColor = Color.Lerp(new Color(.4f, .08f, .04f), blackColor, palette.darkness);
+        blackColor = Color.Lerp(new Color(.4f, .08f, .04f), new Color(0f, 0f, 0f), palette.darkness);
         for (int i = 0; i < sLeaser.sprites.Length; i++)
         {
             sLeaser.sprites[i].color = blackColor;

@@ -46,8 +46,6 @@ internal class SaltWormHooks
 
     #region Centipede
 
-    public static SaltWormGraphics saltWormGraphics;
-
     public static StaticSoundLoop burrowSound;
 
     public static StaticSoundLoop burrowDeepSound;
@@ -61,7 +59,7 @@ internal class SaltWormHooks
         {
             Random.State state = Random.state;
             Random.InitState(abstrCrit.ID.RandomSeed);
-            float result = result = Mathf.Lerp(0.9f, 1.7f, Random.value);
+            float result = Mathf.Lerp(0.9f, 1.7f, Random.value);
             Random.state = state;
             if (abstrCrit.spawnData != null && abstrCrit.spawnData.Length > 2)
             {
@@ -102,7 +100,6 @@ internal class SaltWormHooks
                 self.bodyChunks[i].mass += 0.04f + 0.08f * Mathf.Clamp01(Mathf.Sin(Mathf.InverseLerp(0f, (float)(self.bodyChunks.Length - 1), (float)i) * 3.1415927f));
             }
             self.burrowFriction = 0.7f;
-            self.Template.visualRadius = 300f;
         }
     }
     private static void OnCentipedeNewRoom(On.Centipede.orig_NewRoom orig, Centipede self, Room newRoom)
@@ -174,7 +171,7 @@ internal class SaltWormHooks
             {
                 burrowSoundSmooth = Custom.LerpAndTick(burrowSoundSmooth, num4, 0.025f, 0.01f);
             }
-            if (self.HeadChunk.buried && UnityEngine.Random.value < burrowSoundSmooth * 0.055f)
+            if (self.HeadChunk.buried && Random.value < burrowSoundSmooth * 0.055f)
             {
                 if (ModManager.Watcher)
                 {
@@ -316,14 +313,11 @@ internal class SaltWormHooks
         orig(self, source, directionAndMomentum, hitChunk, hitAppendage, type, damage, stunBonus);
 
     }
-    private static Color OnCentipedeShortCutColor(On.Centipede.orig_ShortCutColor orig, global::Centipede self)
+    private static Color OnCentipedeShortCutColor(On.Centipede.orig_ShortCutColor orig, Centipede self)
     {
         if (self.Template.type == DLCreature.SaltWorm)
         {
-            if (self.graphicsModule != null)
-            {
-                return (self.graphicsModule as SaltWormGraphics).blackColor;
-            }
+            return Color.Lerp(new Color(.4f, .08f, .04f), new Color(0f, 0f, 0f), 0f);
         }
         return orig(self);
     }
@@ -342,20 +336,20 @@ internal class SaltWormHooks
                 (self.graphicsModule as SaltWormGraphics).lightFlash = 1f;
                 for (int i = 0; i < (int)Mathf.Lerp(4f, 8f, self.size); i++)
                 {
-                    self.room.AddObject(new Spark(self.HeadChunk.pos, Custom.RNV() * Mathf.Lerp(4f, 14f, UnityEngine.Random.value), new Color(0.7f, 0.7f, 1f), null, 8, 14));
+                    self.room.AddObject(new Spark(self.HeadChunk.pos, Custom.RNV() * Mathf.Lerp(4f, 14f, Random.value), new Color(0.7f, 0.7f, 1f), null, 8, 14));
                 }
             }
 
             for (int j = 0; j < self.bodyChunks.Length; j++)
             {
-                self.bodyChunks[j].vel += Custom.RNV() * (6f * UnityEngine.Random.value);
-                self.bodyChunks[j].pos += Custom.RNV() * (6f * UnityEngine.Random.value);
+                self.bodyChunks[j].vel += Custom.RNV() * (6f * Random.value);
+                self.bodyChunks[j].pos += Custom.RNV() * (6f * Random.value);
             }
 
             for (int k = 0; k < shockObj.bodyChunks.Length; k++)
             {
-                shockObj.bodyChunks[k].vel += Custom.RNV() * (6f * UnityEngine.Random.value);
-                shockObj.bodyChunks[k].pos += Custom.RNV() * (6f * UnityEngine.Random.value);
+                shockObj.bodyChunks[k].vel += Custom.RNV() * (6f * Random.value);
+                shockObj.bodyChunks[k].pos += Custom.RNV() * (6f * Random.value);
             }
 
 

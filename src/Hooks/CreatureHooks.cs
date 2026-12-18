@@ -82,7 +82,7 @@ internal class CreatureHooks
 
         CreatureTemplate saltWorm = new CreatureTemplate(DLCreature.SaltWorm, creatureTemplate15, list2, list3, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.Eats, 1f));
         saltWorm.baseDamageResistance = 1f;
-        saltWorm.visualRadius = 1100f;
+        saltWorm.visualRadius = 600f;
         saltWorm.communityInfluence = 0.25f;
         saltWorm.lungCapacity = 9900f;
         saltWorm.meatPoints = 1;
