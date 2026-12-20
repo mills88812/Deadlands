@@ -111,6 +111,8 @@ internal class Plugin : BaseUnityPlugin
             if (newlyDisabledMods[i].id == "DeadLands")
             {
                 DeadlandsEnums.Unregister();
+                if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.GlowLizard))
+                    MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.GlowLizard);
                 if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.SaltWorm))
                     MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.SaltWorm);
                 DLCreature.UnregisterValues();

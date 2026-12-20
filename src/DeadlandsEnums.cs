@@ -57,9 +57,11 @@ public static class DeadlandsEnums
 }
 public class DLCreature
 {
+    public static CreatureTemplate.Type GlowLizard;
     public static CreatureTemplate.Type SaltWorm;
     public static void RegisterValues()
     {
+        GlowLizard = new CreatureTemplate.Type("GlowLizard", true);
         SaltWorm = new CreatureTemplate.Type("SaltWorm", true);
     }
     public static void UnregisterValues()
@@ -68,19 +70,28 @@ public class DLCreature
         {
             SaltWorm.Unregister();
         }
+        if (GlowLizard != null)
+        {
+            GlowLizard.Unregister();
+        }
     }
 }
 
 public class UnlockID
 {
+    public static MultiplayerUnlocks.SandboxUnlockID GlowLizard;
     public static MultiplayerUnlocks.SandboxUnlockID SaltWorm;
     public static void RegisterValues()
     {
+        GlowLizard = new MultiplayerUnlocks.SandboxUnlockID("GlowLizard", true);
         SaltWorm = new MultiplayerUnlocks.SandboxUnlockID("SaltWorm", true);
     }
     public static void UnregisterValues()
     {
-        
+        if (GlowLizard != null)
+        {
+            GlowLizard.Unregister();
+        }
         if (SaltWorm != null)
         {
             SaltWorm.Unregister();
