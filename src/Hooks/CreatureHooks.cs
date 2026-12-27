@@ -1,4 +1,5 @@
-﻿using Deadlands.Creatures.SaltWorm;
+﻿using Deadlands.Creatures.Buzzard;
+using Deadlands.Creatures.SaltWorm;
 using System.Collections.Generic;
 using Watcher;
 
@@ -58,6 +59,7 @@ internal class CreatureHooks
         // Additional Debug
 
         // Creature Specific Hooks
+        BuzzardHooks.Apply();
         SaltWormHooks.Apply();
         //SpinePlantHooks.Apply();
     }
@@ -71,6 +73,56 @@ internal class CreatureHooks
         List<TileConnectionResistance> list3 = new();
 
         // Populate with CreatureTemplates for any creatures you're adding manually
+        #region Buzzard
+
+        CreatureTemplate creatureTemplate = StaticWorld.GetCreatureTemplate(CreatureTemplate.Type.Vulture);
+
+        if (creatureTemplate == null)
+        {
+            Debug.Log("Ancestor not found!");
+        }
+
+        list2.Add(new TileTypeResistance(AItile.Accessibility.Air, 1f, PathCost.Legality.Allowed));
+        list2.Add(new TileTypeResistance(AItile.Accessibility.OffScreen, 1f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.Standard, 1f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.OutsideRoom, 1f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.SkyHighway, 1f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.OffScreenMovement, 1f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.SideHighway, 10f, PathCost.Legality.Allowed));
+        CreatureTemplate template = new CreatureTemplate(DLCreature.Buzzard, creatureTemplate, list2, list3, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.Ignores, 0f));
+        template.baseDamageResistance = 9.5f;
+        template.baseStunResistance = 7f;
+        template.abstractedLaziness = 9;
+        template.AI = true;
+        template.requireAImap = true;
+        template.canSwim = false;
+        template.canFly = true;
+        template.doPreBakedPathing = false;
+        template.preBakedPathingAncestor = creatureTemplate;
+        template.offScreenSpeed = 2.5f;
+        template.bodySize = 5f;
+        template.grasps = 1;
+        template.stowFoodInDen = true;
+        template.shortcutSegments = 5;
+        template.visualRadius = 7000f;
+        template.movementBasedVision = 0.4f;
+        template.waterVision = 0.8f;
+        template.throughSurfaceVision = 0.8f;
+        template.hibernateOffScreen = true;
+        template.dangerousToPlayer = 0.7f;
+        template.meatPoints = 13;
+        template.communityInfluence = 0.25f;
+        template.socialMemory = true;
+        template.waterRelationship = CreatureTemplate.WaterRelationship.AirAndSurface;
+        template.jumpAction = "Fly";
+        template.pickupAction = "Ensnare";
+        template.throwAction = "Release";
+        list2.Clear();
+        list3.Clear();
+
+        StaticWorld.creatureTemplates[DLCreature.Buzzard.Index] = template;
+        #endregion
+
         #region SaltWorm
 
         CreatureTemplate creatureTemplate15 = StaticWorld.GetCreatureTemplate(CreatureTemplate.Type.Centipede);
@@ -109,6 +161,12 @@ internal class CreatureHooks
         orig();
 
         // Establish Relationships here
+        #region Buzzard
+        StaticWorld.EstablishRelationship(DLCreature.Buzzard, CreatureTemplate.Type.GreenLizard, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.Eats, 0.55f));
+        StaticWorld.EstablishRelationship(DLCreature.Buzzard, CreatureTemplate.Type.RedCentipede, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.Eats, 0.55f));
+        StaticWorld.EstablishRelationship(CreatureTemplate.Type.RedLizard, DLCreature.Buzzard, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.Attacks, 0.4f));
+        #endregion
+
         #region SaltWorm
         if (ModManager.Watcher)
         {
@@ -126,6 +184,10 @@ internal class CreatureHooks
     {
         // String Conversion Here
 
+        if (s.Equals("buzzard", StringComparison.OrdinalIgnoreCase))
+        {
+            return DLCreature.Buzzard;
+        }
         if (s.Equals("saltworm", StringComparison.OrdinalIgnoreCase))
         {
             return DLCreature.SaltWorm;
@@ -147,9 +209,31 @@ internal class CreatureHooks
 
         // Creature States
 
+        if (creatureTemplate.type == DLCreature.Buzzard && creatureTemplate.TopAncestor().type == CreatureTemplate.Type.Vulture)
+        {
+            self.state = new Vulture.VultureState(self);
+        }
         if (creatureTemplate.type == DLCreature.SaltWorm && creatureTemplate.TopAncestor().type == CreatureTemplate.Type.Centipede)
         {
             self.state = new Centipede.CentipedeState(self);
+        }
+
+        // Creature Abstract AI
+
+        if (creatureTemplate.AI)
+        {
+            if (creatureTemplate.type == DLCreature.Buzzard)
+            {
+                self.abstractAI = new VultureAbstractAI(world, self);
+            }
+
+            bool setDenPos = pos.abstractNode > -1 && pos.abstractNode < self.Room.nodes.Length
+                && self.Room.nodes[pos.abstractNode].type == AbstractRoomNode.Type.Den && !pos.TileDefined;
+
+            if (setDenPos)
+            {
+                self.abstractAI.denPosition = pos;
+            }
         }
     }
 
@@ -167,6 +251,10 @@ internal class CreatureHooks
             c.EmitDelegate<Action<AbstractCreature>>((abstractCreature) =>
             {
                 // Creature Realization
+                if (abstractCreature.creatureTemplate.TopAncestor().type == DLCreature.Buzzard)
+                {
+                    abstractCreature.realizedCreature = new Vulture(abstractCreature, abstractCreature.world);
+                }
                 if (abstractCreature.creatureTemplate.TopAncestor().type == DLCreature.SaltWorm)
                 {
                     abstractCreature.realizedCreature = new Centipede(abstractCreature, abstractCreature.world);
@@ -179,6 +267,10 @@ internal class CreatureHooks
     private static void OnInitiateAI(On.AbstractCreature.orig_InitiateAI orig, AbstractCreature self)
     {
         orig(self);
+        if (self.creatureTemplate.type == DLCreature.Buzzard)
+        {
+            self.abstractAI.RealAI = new BuzzardAI(self, self.world);
+        }
         if (self.creatureTemplate.type == DLCreature.SaltWorm)
         {
             self.abstractAI.RealAI = new CentipedeAI(self, self.world);
@@ -192,7 +284,11 @@ internal class CreatureHooks
     private static void OnCreatureTemplateCtor(On.CreatureTemplate.orig_ctor_Type_CreatureTemplate_List1_List1_Relationship orig, CreatureTemplate self, CreatureTemplate.Type type, CreatureTemplate ancestor, List<TileTypeResistance> tileResistances, List<TileConnectionResistance> connectionResistances, CreatureTemplate.Relationship defaultRelationship)
     {
         // Creature Templates
-        orig(self, type, ancestor, tileResistances, connectionResistances, defaultRelationship);
+        orig(self, type, ancestor, tileResistances, connectionResistances, defaultRelationship); 
+        if (type == DLCreature.Buzzard)
+        {
+            self.name = "Buzzard";
+        }
         if (type == DLCreature.SaltWorm)
         {
             self.name = "SaltWorm";
@@ -205,6 +301,10 @@ internal class CreatureHooks
 
     private static string OnCreatureSymbolSpriteNameOfCreature(On.CreatureSymbol.orig_SpriteNameOfCreature orig, IconSymbol.IconSymbolData iconData)
     {
+        if (iconData.critType == DLCreature.Buzzard)
+        {
+            return "Kill_Buzzard";
+        }
         if (iconData.critType == DLCreature.SaltWorm)
         {
             return "Kill_Centipede3";
@@ -214,6 +314,10 @@ internal class CreatureHooks
 
     private static Color OnCreatureSymbolColorOfCreature(On.CreatureSymbol.orig_ColorOfCreature orig, IconSymbol.IconSymbolData iconData)
     {
+        if (iconData.critType == DLCreature.Buzzard)
+        {
+            return new Color(0.897f, 0.385f, 0.464f);
+        }
         return orig(iconData);
     }
 

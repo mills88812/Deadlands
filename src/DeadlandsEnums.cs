@@ -57,13 +57,19 @@ public static class DeadlandsEnums
 }
 public class DLCreature
 {
+    public static CreatureTemplate.Type Buzzard;
     public static CreatureTemplate.Type SaltWorm;
     public static void RegisterValues()
     {
+        Buzzard = new CreatureTemplate.Type("Buzzard", true);
         SaltWorm = new CreatureTemplate.Type("SaltWorm", true);
     }
     public static void UnregisterValues()
     {
+        if (Buzzard != null)
+        {
+            Buzzard.Unregister();
+        }
         if (SaltWorm != null)
         {
             SaltWorm.Unregister();
@@ -73,14 +79,20 @@ public class DLCreature
 
 public class UnlockID
 {
+    public static MultiplayerUnlocks.SandboxUnlockID Buzzard;
     public static MultiplayerUnlocks.SandboxUnlockID SaltWorm;
     public static void RegisterValues()
     {
+        Buzzard = new MultiplayerUnlocks.SandboxUnlockID("Buzzard", true);
         SaltWorm = new MultiplayerUnlocks.SandboxUnlockID("SaltWorm", true);
     }
     public static void UnregisterValues()
     {
-        
+
+        if (Buzzard != null)
+        {
+            Buzzard.Unregister();
+        }
         if (SaltWorm != null)
         {
             SaltWorm.Unregister();

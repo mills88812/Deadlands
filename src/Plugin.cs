@@ -77,7 +77,10 @@ internal class Plugin : BaseUnityPlugin
             if (!Futile.atlasManager.DoesContainAtlas("icon"))
             {
                 Futile.atlasManager.LoadAtlas("atlas/icon");
-
+            }
+            if (!Futile.atlasManager.DoesContainAtlas("Buzzard_Mask"))
+            {
+                Futile.atlasManager.LoadAtlas("atlas/Buzzard_Mask");
             }
 
 
@@ -110,7 +113,9 @@ internal class Plugin : BaseUnityPlugin
         {
             if (newlyDisabledMods[i].id == "DeadLands")
             {
-                DeadlandsEnums.Unregister();
+                DeadlandsEnums.Unregister(); 
+                if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.Buzzard))
+                    MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.Buzzard);
                 if (MultiplayerUnlocks.CreatureUnlockList.Contains(UnlockID.SaltWorm))
                     MultiplayerUnlocks.CreatureUnlockList.Remove(UnlockID.SaltWorm);
                 DLCreature.UnregisterValues();
