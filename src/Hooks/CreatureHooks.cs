@@ -1,5 +1,4 @@
-﻿using Deadlands.Creatures.SaltWorm;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Watcher;
 
 namespace Deadlands.Hooks;
@@ -58,6 +57,7 @@ internal class CreatureHooks
         // Additional Debug
 
         // Creature Specific Hooks
+        GlowLizardHook.Apply();
         SaltWormHooks.Apply();
         //SpinePlantHooks.Apply();
     }
@@ -71,6 +71,129 @@ internal class CreatureHooks
         List<TileConnectionResistance> list3 = new();
 
         // Populate with CreatureTemplates for any creatures you're adding manually
+        #region GlowLizard
+        CreatureTemplate glow = StaticWorld.GetCreatureTemplate(CreatureTemplate.Type.LizardTemplate);
+
+        if (glow == null)
+        {
+            Debug.Log("Ancestor not found!");
+        }
+        list2.Add(new TileTypeResistance(AItile.Accessibility.Air, 0f, PathCost.Legality.Allowed));
+        list2.Add(new TileTypeResistance(AItile.Accessibility.OffScreen, 0f, PathCost.Legality.IllegalTile));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.Standard, 1f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.OutsideRoom, 1f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.SkyHighway, 0f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.OffScreenMovement, 0f, PathCost.Legality.Allowed));
+        list3.Add(new TileConnectionResistance(MovementConnection.MovementType.SideHighway, 0f, PathCost.Legality.IllegalTile));
+        CreatureTemplate creatureTemplate5 = LizardBreeds.BreedTemplate(CreatureTemplate.Type.BlueLizard, glow, null, null, null);
+        CreatureTemplate glowLizard = LizardBreeds.BreedTemplate(CreatureTemplate.Type.BlueLizard, glow, creatureTemplate5, null, null);
+        LizardBreedParams breedParams3 = ((LizardBreedParams)glowLizard.breedParameters)!;
+        glowLizard.type = DLCreature.GlowLizard;
+        breedParams3.template = DLCreature.GlowLizard;
+        breedParams3.toughness = .5f;
+        breedParams3.stunToughness = .1f;
+        breedParams3.tamingDifficulty = 0.01f; //0f
+        glowLizard.baseDamageResistance = breedParams3.toughness * 2f;
+        glowLizard.baseStunResistance = breedParams3.stunToughness;
+        glowLizard.AI = true;
+        glowLizard.usesCreatureHoles = true;
+        glowLizard.usesNPCTransportation = true;
+        glowLizard.usesRegionTransportation = true;
+        glowLizard.doPreBakedPathing = false;
+        glowLizard.requireAImap = true;
+        glowLizard.preBakedPathingAncestor = glow;
+        glowLizard.stowFoodInDen = true;
+        glowLizard.shortcutSegments = 3;
+        glowLizard.visualRadius = 1400f;
+        breedParams3.perfectVisionAngle = 0.83f;
+        breedParams3.periferalVisionAngle = -0.6f;
+        breedParams3.framesBetweenLookFocusChange = 130;
+        glowLizard.movementBasedVision = 0.3f;
+        glowLizard.waterVision = 0.25f;
+        glowLizard.throughSurfaceVision = 0.55f;
+        glowLizard.dangerousToPlayer = 0.05f;
+        breedParams3.aggressionCurveExponent = 0.4f;
+        glowLizard.meatPoints = 2;
+        glowLizard.waterRelationship = CreatureTemplate.WaterRelationship.AirAndSurface;
+        breedParams3.baseSpeed = 4.1f;
+        breedParams3.terrainSpeeds[1] = new(1f, 1f, 1f, 1f); // Floor
+        breedParams3.terrainSpeeds[3] = new(1.20f, 1f, 0.8f, 1f); // Corridor
+        breedParams3.terrainSpeeds[4] = new(1.1f, 1f, 0.75f, 1f); // Climb (poles)
+        breedParams3.terrainSpeeds[5] = new(.91f, 1f, 1f, 1f); // Wall
+        breedParams3.terrainSpeeds[6] = new(0f, 1f, 1f, 1f); // Ceiling 
+        breedParams3.standardColor = new(1f, .29f, .11f);
+        breedParams3.headSize = 0.9f;
+        breedParams3.headShieldAngle = 100f;
+        breedParams3.neckStiffness = 0.2f;
+        breedParams3.headGraphics = new int[]
+        {
+                       0,
+                       0,
+                       0,
+                       0,
+                       1
+        };
+        breedParams3.jawOpenAngle = 80f;
+        breedParams3.jawOpenLowerJawFac = .67f;
+        breedParams3.jawOpenMoveJawsApart = 23f;
+        breedParams3.biteDominance = .15f;
+        breedParams3.getFreeBiteChance = .65f;
+        breedParams3.biteHomingSpeed = 4.6f;
+        breedParams3.biteRadBonus = 0f;
+        breedParams3.biteInFront = 15f;
+        breedParams3.biteDelay = 18;
+        breedParams3.attemptBiteRadius = 80f;
+        breedParams3.biteChance = .31f;
+        breedParams3.biteDamageChance = .25f;
+        breedParams3.biteDamage = 0.18f;
+        breedParams3.tailSegments = 5;
+        breedParams3.tailStiffness = 250f;
+        breedParams3.tailStiffnessDecline = .2f;
+        breedParams3.tailLengthFactor = 1.80f;
+        breedParams3.tailColorationStart = .8f;
+        breedParams3.tailColorationExponent = 2f;
+        breedParams3.bodySizeFac = .8f;
+        breedParams3.bodyMass = 1f;
+        breedParams3.bodyStiffnes = .32f;
+        breedParams3.swimSpeed = .3f;
+        breedParams3.wiggleDelay = 7;
+        breedParams3.wiggleSpeed = .8f;
+        breedParams3.maxMusclePower = 9f;
+        breedParams3.floorLeverage = .25f;
+        breedParams3.walkBob = 4f;
+        breedParams3.regainFootingCounter = 4;
+        breedParams3.legPairDisplacement = .8f;
+        breedParams3.limbGripDelay = 2;
+        breedParams3.limbQuickness = .8f;
+        breedParams3.limbSpeed = 8f;
+        breedParams3.noGripSpeed = .1f;
+        breedParams3.feetDown = .05f;
+        breedParams3.liftFeet = .3f;
+        breedParams3.stepLength = .8f;
+        breedParams3.limbThickness = 1f;
+        breedParams3.limbSize = .7f;
+        breedParams3.smoothenLegMovement = true;
+        breedParams3.canExitLounge = true;
+        breedParams3.canExitLoungeWarmUp = false;
+        breedParams3.findLoungeDirection = .5f;
+        breedParams3.preLoungeCrouch = 25;
+        breedParams3.preLoungeCrouchMovement = -.7f;
+        breedParams3.loungePropulsionFrames = 5;
+        breedParams3.loungeMaximumFrames = 24;
+        breedParams3.loungeJumpyness = .5f;
+        breedParams3.loungeDelay = 90;
+        breedParams3.riskOfDoubleLoungeDelay = .4f;
+        breedParams3.postLoungeStun = 20;
+        breedParams3.loungeDistance = 60f;
+        breedParams3.loungeTendensy = .1f;
+        breedParams3.loungeSpeed = 3.1f;
+        breedParams3.tongueAttackRange = 180f;
+        glowLizard.wormGrassImmune = true;
+        list2.Clear();
+        list3.Clear();
+        StaticWorld.creatureTemplates[DLCreature.GlowLizard.Index] = glowLizard;
+        #endregion
+
         #region SaltWorm
 
         CreatureTemplate creatureTemplate15 = StaticWorld.GetCreatureTemplate(CreatureTemplate.Type.Centipede);
@@ -109,6 +232,14 @@ internal class CreatureHooks
         orig();
 
         // Establish Relationships here
+        #region GlowLizard
+
+        StaticWorld.EstablishRelationship(DLCreature.GlowLizard, CreatureTemplate.Type.Slugcat, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.SocialDependent, 0.5f));
+        StaticWorld.EstablishRelationship(DLCreature.GlowLizard, CreatureTemplate.Type.LizardTemplate, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.AgressiveRival, 0.1f));
+        StaticWorld.EstablishRelationship(DLCreature.GlowLizard, CreatureTemplate.Type.PinkLizard, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.Afraid, 0.35f));
+        StaticWorld.EstablishRelationship(DLCreature.GlowLizard, CreatureTemplate.Type.GreenLizard, new CreatureTemplate.Relationship(CreatureTemplate.Relationship.Type.Afraid, 1f));
+
+        #endregion
         #region SaltWorm
         if (ModManager.Watcher)
         {
@@ -126,6 +257,10 @@ internal class CreatureHooks
     {
         // String Conversion Here
 
+        if (s.Equals("glowlizard", StringComparison.OrdinalIgnoreCase))
+        {
+            return DLCreature.GlowLizard;
+        }
         if (s.Equals("saltworm", StringComparison.OrdinalIgnoreCase))
         {
             return DLCreature.SaltWorm;
@@ -147,6 +282,10 @@ internal class CreatureHooks
 
         // Creature States
 
+        if (creatureTemplate.type == DLCreature.GlowLizard && creatureTemplate.TopAncestor().type == CreatureTemplate.Type.BlueLizard)
+        {
+            self.state = new LizardState(self);
+        }
         if (creatureTemplate.type == DLCreature.SaltWorm && creatureTemplate.TopAncestor().type == CreatureTemplate.Type.Centipede)
         {
             self.state = new Centipede.CentipedeState(self);
@@ -167,6 +306,10 @@ internal class CreatureHooks
             c.EmitDelegate<Action<AbstractCreature>>((abstractCreature) =>
             {
                 // Creature Realization
+                if (abstractCreature.creatureTemplate.TopAncestor().type == DLCreature.GlowLizard)
+                {
+                    abstractCreature.realizedCreature = new Lizard(abstractCreature, abstractCreature.world);
+                }
                 if (abstractCreature.creatureTemplate.TopAncestor().type == DLCreature.SaltWorm)
                 {
                     abstractCreature.realizedCreature = new Centipede(abstractCreature, abstractCreature.world);
@@ -178,7 +321,11 @@ internal class CreatureHooks
 
     private static void OnInitiateAI(On.AbstractCreature.orig_InitiateAI orig, AbstractCreature self)
     {
-        orig(self);
+        orig(self); 
+        if (self.creatureTemplate.type == DLCreature.GlowLizard)
+        {
+            self.abstractAI.RealAI = new LizardAI(self, self.world);
+        }
         if (self.creatureTemplate.type == DLCreature.SaltWorm)
         {
             self.abstractAI.RealAI = new CentipedeAI(self, self.world);
@@ -192,7 +339,11 @@ internal class CreatureHooks
     private static void OnCreatureTemplateCtor(On.CreatureTemplate.orig_ctor_Type_CreatureTemplate_List1_List1_Relationship orig, CreatureTemplate self, CreatureTemplate.Type type, CreatureTemplate ancestor, List<TileTypeResistance> tileResistances, List<TileConnectionResistance> connectionResistances, CreatureTemplate.Relationship defaultRelationship)
     {
         // Creature Templates
-        orig(self, type, ancestor, tileResistances, connectionResistances, defaultRelationship);
+        orig(self, type, ancestor, tileResistances, connectionResistances, defaultRelationship); 
+        if (type == DLCreature.GlowLizard)
+        {
+            self.name = "GlowLizard";
+        }
         if (type == DLCreature.SaltWorm)
         {
             self.name = "SaltWorm";
@@ -205,6 +356,10 @@ internal class CreatureHooks
 
     private static string OnCreatureSymbolSpriteNameOfCreature(On.CreatureSymbol.orig_SpriteNameOfCreature orig, IconSymbol.IconSymbolData iconData)
     {
+        if (iconData.critType == DLCreature.GlowLizard)
+        {
+            return "Kill_Standard_Lizard";
+        }
         if (iconData.critType == DLCreature.SaltWorm)
         {
             return "Kill_Centipede3";
@@ -214,6 +369,10 @@ internal class CreatureHooks
 
     private static Color OnCreatureSymbolColorOfCreature(On.CreatureSymbol.orig_ColorOfCreature orig, IconSymbol.IconSymbolData iconData)
     {
+        if (iconData.critType == DLCreature.GlowLizard)
+        {
+            return (StaticWorld.GetCreatureTemplate(iconData.critType).breedParameters as LizardBreedParams).standardColor;
+        }
         return orig(iconData);
     }
 
