@@ -72,9 +72,9 @@ internal class CreatureHooks
 
         // Populate with CreatureTemplates for any creatures you're adding manually
         #region GlowLizard
-        CreatureTemplate Glow = StaticWorld.GetCreatureTemplate(CreatureTemplate.Type.LizardTemplate);
+        CreatureTemplate glow = StaticWorld.GetCreatureTemplate(CreatureTemplate.Type.LizardTemplate);
 
-        if (Glow == null)
+        if (glow == null)
         {
             Debug.Log("Ancestor not found!");
         }
@@ -85,38 +85,37 @@ internal class CreatureHooks
         list3.Add(new TileConnectionResistance(MovementConnection.MovementType.SkyHighway, 0f, PathCost.Legality.Allowed));
         list3.Add(new TileConnectionResistance(MovementConnection.MovementType.OffScreenMovement, 0f, PathCost.Legality.Allowed));
         list3.Add(new TileConnectionResistance(MovementConnection.MovementType.SideHighway, 0f, PathCost.Legality.IllegalTile));
-        CreatureTemplate creatureTemplate5 = LizardBreeds.BreedTemplate(CreatureTemplate.Type.BlueLizard, Glow, null, null, null);
-        CreatureTemplate template4 = LizardBreeds.BreedTemplate(CreatureTemplate.Type.BlueLizard, Glow, creatureTemplate5, null, null);
-        LizardBreedParams breedParams3 = ((LizardBreedParams)template4.breedParameters)!;
-        template4.type = DLCreature.GlowLizard;
+        CreatureTemplate creatureTemplate5 = LizardBreeds.BreedTemplate(CreatureTemplate.Type.BlueLizard, glow, null, null, null);
+        CreatureTemplate glowLizard = LizardBreeds.BreedTemplate(CreatureTemplate.Type.BlueLizard, glow, creatureTemplate5, null, null);
+        LizardBreedParams breedParams3 = ((LizardBreedParams)glowLizard.breedParameters)!;
+        glowLizard.type = DLCreature.GlowLizard;
         breedParams3.template = DLCreature.GlowLizard;
         breedParams3.toughness = .5f;
         breedParams3.stunToughness = .1f;
         breedParams3.tamingDifficulty = 0.01f; //0f
-        template4.baseDamageResistance = breedParams3.toughness * 2f;
-        template4.baseStunResistance = breedParams3.stunToughness;
-        template4.AI = true;
-        template4.usesCreatureHoles = true;
-        template4.usesNPCTransportation = true;
-        template4.usesRegionTransportation = true;
-        template4.doPreBakedPathing = false;
-        template4.requireAImap = true;
-        template4.preBakedPathingAncestor = Glow;
-        template4.stowFoodInDen = true;
-        template4.shortcutSegments = 3;
-        template4.visualRadius = 1400f;
+        glowLizard.baseDamageResistance = breedParams3.toughness * 2f;
+        glowLizard.baseStunResistance = breedParams3.stunToughness;
+        glowLizard.AI = true;
+        glowLizard.usesCreatureHoles = true;
+        glowLizard.usesNPCTransportation = true;
+        glowLizard.usesRegionTransportation = true;
+        glowLizard.doPreBakedPathing = false;
+        glowLizard.requireAImap = true;
+        glowLizard.preBakedPathingAncestor = glow;
+        glowLizard.stowFoodInDen = true;
+        glowLizard.shortcutSegments = 3;
+        glowLizard.visualRadius = 1400f;
         breedParams3.perfectVisionAngle = 0.83f;
         breedParams3.periferalVisionAngle = -0.6f;
         breedParams3.framesBetweenLookFocusChange = 130;
-        template4.movementBasedVision = 0.3f;
-        template4.waterVision = 0.25f;
-        template4.throughSurfaceVision = 0.55f;
-        template4.dangerousToPlayer = 0.05f;
+        glowLizard.movementBasedVision = 0.3f;
+        glowLizard.waterVision = 0.25f;
+        glowLizard.throughSurfaceVision = 0.55f;
+        glowLizard.dangerousToPlayer = 0.05f;
         breedParams3.aggressionCurveExponent = 0.4f;
-        template4.meatPoints = 2;
-        template4.waterRelationship = CreatureTemplate.WaterRelationship.AirAndSurface;
-        template4.throwAction = "Spit";
-        breedParams3.baseSpeed = 4.1f; //5.1f
+        glowLizard.meatPoints = 2;
+        glowLizard.waterRelationship = CreatureTemplate.WaterRelationship.AirAndSurface;
+        breedParams3.baseSpeed = 4.1f;
         breedParams3.terrainSpeeds[1] = new(1f, 1f, 1f, 1f); // Floor
         breedParams3.terrainSpeeds[3] = new(1.20f, 1f, 0.8f, 1f); // Corridor
         breedParams3.terrainSpeeds[4] = new(1.1f, 1f, 0.75f, 1f); // Climb (poles)
@@ -145,36 +144,35 @@ internal class CreatureHooks
         breedParams3.biteDelay = 18;
         breedParams3.attemptBiteRadius = 80f;
         breedParams3.biteChance = .31f;
-        breedParams3.biteDamageChance = .25f; //.65f
+        breedParams3.biteDamageChance = .25f;
         breedParams3.biteDamage = 0.18f;
-        breedParams3.tailSegments = 5; //4
-        breedParams3.tailStiffness = 20f;
+        breedParams3.tailSegments = 5;
+        breedParams3.tailStiffness = 250f;
         breedParams3.tailStiffnessDecline = .2f;
         breedParams3.tailLengthFactor = 1.80f;
         breedParams3.tailColorationStart = .8f;
         breedParams3.tailColorationExponent = 2f;
-        //breedParams3.bodyLengthFac = 1f;
-        //breedParams3.bodyRadFac = 1f;
-        breedParams3.bodySizeFac = .8f; //0.74f
-        breedParams3.bodyMass = 1f; //1.4f
+        breedParams3.bodySizeFac = .8f;
+        breedParams3.bodyMass = 1f;
         breedParams3.bodyStiffnes = .32f;
         breedParams3.swimSpeed = .3f;
         breedParams3.wiggleDelay = 7;
         breedParams3.wiggleSpeed = .8f;
         breedParams3.maxMusclePower = 9f;
         breedParams3.floorLeverage = .25f;
-        breedParams3.walkBob = 4f; //9f
-        breedParams3.regainFootingCounter = 4; //70
+        breedParams3.walkBob = 4f;
+        breedParams3.regainFootingCounter = 4;
         breedParams3.legPairDisplacement = .8f;
-        breedParams3.limbGripDelay = 1; //3
+        breedParams3.limbGripDelay = 2;
         breedParams3.limbQuickness = .8f;
         breedParams3.limbSpeed = 8f;
         breedParams3.noGripSpeed = .1f;
-        breedParams3.feetDown = .2f;
-        breedParams3.liftFeet = .6f;
-        breedParams3.stepLength = .8f; //.8f
+        breedParams3.feetDown = .05f;
+        breedParams3.liftFeet = .3f;
+        breedParams3.stepLength = .8f;
         breedParams3.limbThickness = 1f;
-        breedParams3.limbSize = .7f; //.9f
+        breedParams3.limbSize = .7f;
+        breedParams3.smoothenLegMovement = true;
         breedParams3.canExitLounge = true;
         breedParams3.canExitLoungeWarmUp = false;
         breedParams3.findLoungeDirection = .5f;
@@ -190,10 +188,10 @@ internal class CreatureHooks
         breedParams3.loungeTendensy = .1f;
         breedParams3.loungeSpeed = 3.1f;
         breedParams3.tongueAttackRange = 180f;
-        template4.wormGrassImmune = true;
+        glowLizard.wormGrassImmune = true;
         list2.Clear();
         list3.Clear();
-        StaticWorld.creatureTemplates[DLCreature.GlowLizard.Index] = template4;
+        StaticWorld.creatureTemplates[DLCreature.GlowLizard.Index] = glowLizard;
         #endregion
 
         #region SaltWorm
