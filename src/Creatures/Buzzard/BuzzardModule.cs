@@ -15,6 +15,14 @@ internal class BuzzardModule
     public float wantsToThrowSpear;
     public int coudldown = 0;
 
+    public int TailSprite
+    {
+        get
+        {
+            return 0;
+        }
+    }
+
     public VultureGraphics graphics
     {
         get
@@ -224,7 +232,7 @@ internal class BuzzardModule
         Vector2 vector = Vector2.Lerp(owner.bodyChunks[1].lastPos, owner.bodyChunks[1].pos, timeStacker);
         Vector2 vector2 = Vector2.Lerp(owner.bodyChunks[0].lastPos, owner.bodyChunks[0].pos, timeStacker);
         Vector2 vector4 = Vector2.Lerp(vector, vector2, timeStacker);
-        int index = 15;
+        int index = TailSprite;
         float d2 = 12f;
         for (int i = 0; i < tail.Length; i++)
         {

@@ -1,4 +1,5 @@
 ﻿using Deadlands.Creatures.Buzzard;
+using MonoMod.RuntimeDetour;
 using System.Collections.Generic;
 using Color = UnityEngine.Color;
 using Random = UnityEngine.Random;
@@ -13,11 +14,12 @@ internal class BuzzardHooks
     {
         if (!graphics.IsMiros)
         {
-            return graphics.HeadSprite + (graphics.IsKing ? (6 + graphics.kngtskSprCount) : 5) + 1;
+            return graphics.HeadSprite + (graphics.IsKing ? (6 + graphics.kngtskSprCount) : 5) ;
         }
         return 4 + graphics.LastBeakSprite();
     }
 
+    public const BindingFlags ALL_FLAGS = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
     public static void Apply()
     {
 
@@ -49,6 +51,14 @@ internal class BuzzardHooks
         On.VultureGraphics.DrawSprites += OnDrawSprites;
         On.VultureGraphics.Update += OnUpdateGraphics;
 
+        // Tail stay on the back pls
+
+        On.VultureGraphics.AppendageSprite += OnAppendageSprite;
+        On.VultureGraphics.TentacleSprite += OnTentacleSprite;
+        On.VultureGraphics.FeatherSprite += OnFeatherSprite;
+        On.VultureGraphics.FeatherColorSprite += OnFeatherColorSprite;
+        On.VultureGraphics.BackShieldSprite += OnBackShieldSprite;
+
         IL.VultureGraphics.ctor += ILVultureGraphicsCtor;
         IL.VultureGraphics.InitiateSprites += ILInitiateSprites;
         IL.VultureGraphics.ExitShadowMode += ILExitShadowMode;
@@ -63,7 +73,15 @@ internal class BuzzardHooks
 
         IL.PreyTracker.TrackedPrey.Attractiveness += ILAttractiveness;
 
-
+        new Hook(typeof(VultureGraphics).GetMethod("get_BodySprite", ALL_FLAGS), Body);
+    }
+    internal static int Body(Func<VultureGraphics, int> orig, VultureGraphics self)
+    {
+        if (self.vulture.Template.type == DLCreature.Buzzard)
+        {
+            return 2 + self.vulture.tentacles.Length + self.FeatherSprites + 3;
+        }
+        return orig(self);
     }
 
     /// <summary>
@@ -645,8 +663,8 @@ internal class BuzzardHooks
         {
             BuzzardModule.TryGetValue((self.owner as Vulture), out var data);
             sLeaser.sprites[self.BodySprite].scale = 0.8f;
-            sLeaser.sprites[TotalBuzzardSprites(self) - 1] = TriangleMesh.MakeLongMesh(data.tail.Length, true, false);
-            
+            sLeaser.sprites[data.TailSprite] = TriangleMesh.MakeLongMesh(data.tail.Length, true, false);
+
 
             self.AddToContainer(sLeaser, rCam, null);
         }
@@ -772,5 +790,59 @@ internal class BuzzardHooks
             orig(self);
         }
     }
-
+    private static int OnAppendageSprite(On.VultureGraphics.orig_AppendageSprite orig, VultureGraphics self, int i)
+    {
+        if (self.vulture.Template.type != DLCreature.Buzzard)
+        {
+            return orig(self, i);
+        }
+        else
+        {
+            return 1 + i;
+        }
+    }
+    private static int OnTentacleSprite(On.VultureGraphics.orig_TentacleSprite orig, VultureGraphics self, int i)
+    {
+        if (self.vulture.Template.type != DLCreature.Buzzard)
+        {
+            return orig(self, i);
+        }
+        else
+        {
+            return 3 + i;
+        }
+    }
+    private static int OnFeatherSprite(On.VultureGraphics.orig_FeatherSprite orig, VultureGraphics self, int w, int i)
+    {
+        if (self.vulture.Template.type != DLCreature.Buzzard)
+        {
+            return orig(self, w, i);
+        }
+        else
+        {
+            return 3 + self.vulture.tentacles.Length + i * 2 + self.feathersPerWing * w * 2;
+        }
+    }
+    private static int OnFeatherColorSprite(On.VultureGraphics.orig_FeatherColorSprite orig, VultureGraphics self, int w, int i)
+    {
+        if (self.vulture.Template.type != DLCreature.Buzzard)
+        {
+            return orig(self, w,i);
+        }
+        else
+        {
+            return 3 + self.vulture.tentacles.Length + i * 2 + 1 + self.feathersPerWing * w * 2;
+        }
+    }
+    private static int OnBackShieldSprite(On.VultureGraphics.orig_BackShieldSprite orig, VultureGraphics self, int i)
+    {
+        if (self.vulture.Template.type != DLCreature.Buzzard)
+        {
+            return orig(self, i);
+        }
+        else
+        {
+            return 3 + self.vulture.tentacles.Length + self.FeatherSprites + i; ;
+        }
+    }
 }
